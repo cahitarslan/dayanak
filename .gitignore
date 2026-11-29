@@ -7,3 +7,4 @@ obj/
 eval/results/*/
 !eval/results/.gitkeep
 TestResults/
+.out/
