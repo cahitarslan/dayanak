@@ -21,7 +21,8 @@ public class PromptsAndFusionTests
 
         Assert.Single(System.Text.RegularExpressions.Regex.Matches(user, "</kaynak>"));
         Assert.Contains("belge=\"Belge 'A'\" sayfa=\"3\"", user);
-        Assert.EndsWith("<soru>Soru?</soru>", user);
+        Assert.Contains("<soru>Soru?</soru>", user);
+        Assert.EndsWith(Prompts.Reminder, user);
     }
 
     [Fact]
