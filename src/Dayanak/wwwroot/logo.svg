@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dayanak">
+  <!-- A column held up by two citation brackets: every answer stands on its sources. -->
+  <rect x="14" y="8" width="36" height="7" rx="2" fill="#E0A43A"/>
+  <rect x="27" y="15" width="10" height="34" rx="1.5" fill="currentColor"/>
+  <rect x="14" y="49" width="36" height="7" rx="2" fill="currentColor"/>
+  <path d="M19 20h-6v24h6" fill="none" stroke="#2E8B85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 20h6v24h-6" fill="none" stroke="#2E8B85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -13,6 +13,9 @@ public sealed class DayanakOptions
     /// <summary>Required in the X-Admin-Key header for uploads and deletes. Empty means no check (trusted network only).</summary>
     public string AdminKey { get; set; } = "";
 
+    /// <summary>Folder whose files are loaded once when the library is empty (the demo's sample documents).</summary>
+    public string SeedDirectory { get; set; } = "";
+
     [Required] public ChatOptions Chat { get; set; } = new();
     [Required] public EmbeddingOptions Embeddings { get; set; } = new();
     [Required] public RetrievalOptions Retrieval { get; set; } = new();

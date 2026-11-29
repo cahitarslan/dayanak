@@ -13,6 +13,7 @@ public sealed class IngestionWorker(
 {
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
+        await SeedAsync(ct);
         foreach (var id in await store.UnfinishedAsync(ct)) await queue.EnqueueAsync(id, ct);
 
         await foreach (var id in queue.ReadAllAsync(ct))
@@ -26,6 +27,22 @@ public sealed class IngestionWorker(
                 log.LogError(ex, "Indexing document {DocumentId} failed", id);
                 await store.SetStatusAsync(id, DocumentStatus.Failed, message, CancellationToken.None);
             }
+        }
+    }
+
+    /// <summary>Loads the seed folder into an empty library; files are queued like normal uploads.</summary>
+    private async Task SeedAsync(CancellationToken ct)
+    {
+        var dir = options.Value.SeedDirectory;
+        if (dir.Length == 0 || !Directory.Exists(dir) || (await store.ListAsync(ct)).Count > 0) return;
+        foreach (var path in Directory.EnumerateFiles(dir).Order(StringComparer.Ordinal))
+        {
+            var content = await File.ReadAllBytesAsync(path, ct);
+            var name = Path.GetFileName(path);
+            if (DocumentParser.Detect(name, content.AsSpan(0, Math.Min(content.Length, 512))) is not { } kind) continue;
+            var sha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(content));
+            await store.AddAsync(name, Path.GetFileNameWithoutExtension(name), DocumentParser.ContentType(kind), content, sha, ct);
+            log.LogInformation("Seeded {FileName}", name);
         }
     }
 

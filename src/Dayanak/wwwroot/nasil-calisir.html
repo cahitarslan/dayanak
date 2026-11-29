@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dayanak nasıl çalışır?</title>
+  <meta name="description" content="Bir sorunun belgelerden kaynaklı cevaba dönüşmesini adım adım, etkileşimli olarak izleyin.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="how.css">
+  <script type="module" src="how.js"></script>
+</head>
+<body class="how">
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="logo.svg" alt="" width="40" height="40">
+      <span><strong>Dayanak</strong><small>Nasıl çalışır?</small></span>
+    </a>
+    <nav><a href="./">Soru sor</a><a href="https://github.com/cahitarslan/dayanak" rel="noopener">GitHub</a></nav>
+  </header>
+
+  <main class="stage">
+    <div class="canvas-wrap">
+      <canvas id="scene" aria-label="Belgelerin parçalara bölünüp aranmasını gösteren üç boyutlu animasyon"></canvas>
+      <div id="answer-card" class="answer-card" hidden>
+        <b>Cevap</b>
+        <p>Kıdemi 1 ile 5 yıl arasında olanlar 14 iş günü yıllık izin kullanır <span class="chip">1</span>. Ayrıca doğum günü ayında 1 gün ek izin verilir <span class="chip">2</span>.</p>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot q"></i>soru</span><span><i class="dot k"></i>kelime eşleşmesi</span><span><i class="dot v"></i>anlamca yakın</span><span><i class="dot f"></i>seçilen kaynak</span>
+      </div>
+      <p class="hint">Sürükleyerek çevirin</p>
+    </div>
+
+    <section class="panel" aria-live="polite">
+      <ol class="steps" id="steps">
+        <li><button data-step="0">Belgeler</button></li>
+        <li><button data-step="1">Parçalama</button></li>
+        <li><button data-step="2">Anlam uzayı</button></li>
+        <li><button data-step="3">Soru</button></li>
+        <li><button data-step="4">İki arama</button></li>
+        <li><button data-step="5">Kaynaklı cevap</button></li>
+      </ol>
+      <h1 id="step-title"></h1>
+      <p id="step-text"></p>
+      <div id="rrf" class="rrf" hidden>
+        <table>
+          <thead><tr><th>Parça</th><th>Kelime</th><th>Anlam</th><th>RRF puanı</th></tr></thead>
+          <tbody id="rrf-body"></tbody>
+        </table>
+        <p class="small muted">Puan = 1/(60 + kelime sırası) + 1/(60 + anlam sırası). İki listede de üstte olan parça öne geçer.</p>
+      </div>
+      <div class="mode" role="group" aria-label="Model nerede çalışıyor?">
+        <span>Model nerede?</span>
+        <button id="mode-local" class="on" type="button">Kendi sunucunuzda</button>
+        <button id="mode-cloud" type="button">Bulut API</button>
+      </div>
+      <p id="mode-text" class="small"></p>
+      <div class="nav">
+        <button id="prev" type="button">← Geri</button>
+        <button id="play" type="button">Oynat</button>
+        <button id="next" type="button">İleri →</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

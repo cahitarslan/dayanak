@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dayanak · Belgelerinize sorun, kaynağıyla cevap alın</title>
+  <meta name="description" content="Şirketinizin kendi sunucusunda çalışan, Türkçe belgelerden kaynak göstererek cevap veren açık kaynak arama kutusu.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="logo.svg" alt="" width="40" height="40">
+      <span><strong>Dayanak</strong><small>Her cevabın bir dayanağı var.</small></span>
+    </a>
+    <nav>
+      <a href="nasil-calisir.html">Nasıl çalışır?</a>
+      <a href="https://github.com/cahitarslan/dayanak" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <div id="demo-banner" class="banner" hidden>
+    Bu bir demo. Kurgusal <b>Demo Lojistik A.Ş.</b>'nin beş belgesi yüklü; yeni belge yüklenemez ve soru sayısı sınırlıdır.
+  </div>
+
+  <main class="layout">
+    <section class="ask" aria-labelledby="ask-title">
+      <h1 id="ask-title">Belgelerinize sorun.<br><span>Cevap, kaynağıyla gelsin.</span></h1>
+
+      <form id="ask-form" class="ask-box">
+        <label for="question" class="sr-only">Sorunuz</label>
+        <textarea id="question" rows="2" maxlength="500" placeholder="Örneğin: Yıllık izin kaç gün?" required></textarea>
+        <div class="ask-row">
+          <label class="provider">Model
+            <select id="provider" aria-label="Cevabı yazacak model"></select>
+          </label>
+          <span id="char-count" class="muted">0 / 500</span>
+          <button id="ask-button" type="submit">Sor <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+
+      <div class="examples" id="examples" aria-label="Örnek sorular">
+        <button type="button">Uzaktan çalışma haftada kaç gün?</button>
+        <button type="button">İstanbul'da otel limiti ne kadar?</button>
+        <button type="button">Bilgisayarım çalınırsa ne yapmalıyım?</button>
+        <button type="button">Gizli hasarı kaç gün içinde bildirmeliyim?</button>
+        <button type="button">Şirket evcil hayvan izni veriyor mu?</button>
+      </div>
+
+      <article id="answer" class="answer" hidden aria-live="polite">
+        <div class="answer-head">
+          <span class="pill" id="answer-state">Kaynaklar aranıyor…</span>
+          <span class="muted" id="answer-meta"></span>
+        </div>
+        <div id="answer-text" class="answer-text"></div>
+      </article>
+
+      <section id="sources" class="sources" hidden aria-label="Kaynaklar">
+        <h2>Kaynaklar</h2>
+        <ol id="source-list"></ol>
+      </section>
+    </section>
+
+    <aside class="library" aria-labelledby="lib-title">
+      <div class="library-head">
+        <h2 id="lib-title">Belgeler</h2>
+        <span class="muted" id="doc-count"></span>
+      </div>
+      <form id="upload" class="dropzone" hidden>
+        <input id="file" type="file" accept=".pdf,.docx,.txt,.md" multiple>
+        <label for="file"><b>Belge yükle</b><span>PDF, Word, .txt veya .md. Sürükleyip bırakabilirsiniz.</span></label>
+        <input id="admin-key" type="password" placeholder="Yönetici anahtarı" autocomplete="off" hidden>
+      </form>
+      <p id="upload-msg" class="muted small" role="status"></p>
+      <ul id="doc-list" class="docs"></ul>
+      <p class="privacy small">
+        <b>Veri nerede?</b> <span id="privacy-text">Belgeler ve sorular bu sunucudaki veritabanında kalır.</span>
+      </p>
+    </aside>
+  </main>
+
+  <footer class="foot">Dayanak açık kaynaktır (MIT). Cevaplar yalnızca yüklenen belgelere dayanır; yine de önemli kararlarda kaynağı açıp okuyun.</footer>
+</body>
+</html>
