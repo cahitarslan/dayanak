@@ -105,8 +105,9 @@ Measured on the public demo (gemma3:1b, 2 CPU cores, no GPU, 29 November 2026):
 |---|---|---|---|---|---|---|---|
 | 6 passages, no format example | 42% | 42% | 17% | 80% | 47% | 26.7 s | 28.4 s |
 | 3 passages, one citation example | 81% | 11% | 8% | 80% | 76% | 19.5 s | 24.1 s |
+| same, off-topic example (live now) | 81% | 0% | 19% | 70% | 90% | 19.9 s | 23.4 s |
 
-Search was never the problem: the right passage was in the prompt for every question. A 1B model gets lost in six passages and skips citations unless it sees the format once; cutting to three passages and showing one example doubled the correct answers. Latency on two CPU cores is mostly the model reading the prompt. A cloud model comparison is the next run.
+Search was never the problem: the right passage was in the prompt for every question. A 1B model gets lost in six passages and skips citations unless it sees the format once; cutting to three passages and showing one example doubled the correct answers. The first example sentence leaked into answers; an off-topic one does not, but the model then stopped saying "not in the documents" and guessed instead. A 1B model on two cores is at its limit here. Latency on two CPU cores is mostly the model reading the prompt. A cloud model comparison is the next run.
 
 ## Development
 

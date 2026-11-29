@@ -103,8 +103,9 @@ Herkese açık demoda ölçüldü (gemma3:1b, 2 CPU çekirdeği, GPU yok, 29 Kas
 |---|---|---|---|---|---|---|---|
 | 6 parça, biçim örneği yok | %42 | %42 | %17 | %80 | %47 | 26,7 sn | 28,4 sn |
 | 3 parça, tek kaynak örneği | %81 | %11 | %8 | %80 | %76 | 19,5 sn | 24,1 sn |
+| aynısı, konu dışı örnek (şu an yayında) | %81 | %0 | %19 | %70 | %90 | 19,9 sn | 23,4 sn |
 
-Sorun hiçbir zaman arama değildi: doğru parça her soruda modelin önündeydi. 1B'lik model altı parçada kayboluyor ve biçimi bir kez görmezse kaynak yazmıyor; parçaları üçe indirip tek örnek göstermek doğru cevapları ikiye katladı. İki CPU çekirdeğinde sürenin çoğu modelin soruyu okumasına gidiyor. Sıradaki ölçüm bulut modeliyle karşılaştırma.
+Sorun hiçbir zaman arama değildi: doğru parça her soruda modelin önündeydi. 1B'lik model altı parçada kayboluyor ve biçimi bir kez görmezse kaynak yazmıyor; parçaları üçe indirip tek örnek göstermek doğru cevapları ikiye katladı. İlk örnek cümle cevaplara sızdı; konu dışı örnek sızmıyor ama bu kez model "belgelerde yok" demeyi bırakıp tahmin etmeye başladı. 2 çekirdekte 1B model burada sınırına geliyor. İki CPU çekirdeğinde sürenin çoğu modelin soruyu okumasına gidiyor. Sıradaki ölçüm bulut modeliyle karşılaştırma.
 
 ## Geliştirme
 
