@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dayanak/Dayanak.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dayanak.Tests/Dayanak.Tests.csproj" />
+  </Folder>
+  <Folder Name="/eval/">
+    <Project Path="eval/Dayanak.Eval/Dayanak.Eval.csproj" />
+  </Folder>
+</Solution>
