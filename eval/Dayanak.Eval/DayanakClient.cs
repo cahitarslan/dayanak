@@ -53,7 +53,8 @@ public sealed class DayanakClient(HttpClient http)
             return new Run(q.Id, provider, "", answer.ToString(), sources, [], null, null, 0, sw.ElapsedMilliseconds, error ?? "stream ended without a result");
         return new Run(q.Id, provider, d.GetProperty("model").GetString()!, answer.ToString(), sources,
             d.GetProperty("cited").Deserialize<List<int>>()!, Long(d, "inputTokens"), Long(d, "outputTokens"),
-            d.GetProperty("firstTokenMs").GetInt64(), sw.ElapsedMilliseconds, error);
+            // Server-side timings: client time would include waiting out the per-IP rate limit.
+            d.GetProperty("firstTokenMs").GetInt64(), d.GetProperty("totalMs").GetInt64(), error);
     }
 
     private static long? Long(JsonElement e, string name) => e.GetProperty(name).ValueKind == JsonValueKind.Number ? e.GetProperty(name).GetInt64() : null;

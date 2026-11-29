@@ -16,6 +16,8 @@ services:
       Dayanak__Chat__Provider: Ollama
       Dayanak__Chat__OllamaModel: ${OLLAMA_CHAT_MODEL:-gemma3:1b}
       Dayanak__Chat__MaxOutputTokens: "400"
+      # Fewer passages: on 2 CPU cores reading the prompt dominates latency, and small models get lost in long context.
+      Dayanak__Retrieval__TopK: ${DEMO_TOP_K:-3}
       Dayanak__Embeddings__Provider: ${DAYANAK_EMBEDDINGS:-Ollama}
       Dayanak__Embeddings__OllamaModel: bge-m3
       Dayanak__Providers__OllamaUrl: http://ollama:11434
