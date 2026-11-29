@@ -103,9 +103,10 @@ Herkese açık demoda ölçüldü (gemma3:1b, 2 CPU çekirdeği, GPU yok, 29 Kas
 |---|---|---|---|---|---|---|---|
 | 6 parça, biçim örneği yok | %42 | %42 | %17 | %80 | %47 | 26,7 sn | 28,4 sn |
 | 3 parça, tek kaynak örneği | %81 | %11 | %8 | %80 | %76 | 19,5 sn | 24,1 sn |
-| aynısı, konu dışı örnek (şu an yayında) | %81 | %0 | %19 | %70 | %90 | 19,9 sn | 23,4 sn |
+| aynısı, konu dışı örnek | %81 | %0 | %19 | %70 | %90 | 19,9 sn | 23,4 sn |
+| **Claude Haiku 5.5, aynı 3 parça (yayındaki varsayılan)** | **%100** | %0 | %0 | **%100** | **%100** | **0,7 sn** | **0,8 sn** |
 
-Sorun hiçbir zaman arama değildi: doğru parça her soruda modelin önündeydi. 1B'lik model altı parçada kayboluyor ve biçimi bir kez görmezse kaynak yazmıyor; parçaları üçe indirip tek örnek göstermek doğru cevapları ikiye katladı. İlk örnek cümle cevaplara sızdı; konu dışı örnek sızmıyor ama bu kez model "belgelerde yok" demeyi bırakıp tahmin etmeye başladı. 2 çekirdekte 1B model burada sınırına geliyor. İki CPU çekirdeğinde sürenin çoğu modelin soruyu okumasına gidiyor. Sıradaki ölçüm bulut modeliyle karşılaştırma.
+Sorun hiçbir zaman arama değildi: doğru parça her soruda modelin önündeydi. 1B'lik model altı parçada kayboluyor ve biçimi bir kez görmezse kaynak yazmıyor; parçaları üçe indirip tek örnek göstermek doğru cevapları ikiye katladı. İlk örnek cümle cevaplara sızdı; konu dışı örnek sızmıyor ama bu kez model "belgelerde yok" demeyi bırakıp tahmin etmeye başladı. 2 çekirdekte 1B model burada sınırına geliyor. Aynı arama ve aynı prompt ile Claude Haiku 5.5 46 sorunun hepsini doğru cevapladı, bütün tuzakları yakaladı ve 100 soru başına yaklaşık 1,5 cent tuttu (koşunun tamamı 54.860 giriş, 2.524 çıkış token'ı). Demo artık günlük tavanla Haiku ile cevap veriyor, yerel model seçilebilir kalıyor. Puanlama küçük ve kurgusal bir sette metin eşleştirmesi; %100'ü "burada hiç kaçırmadı" diye okuyun, garanti diye değil. İki CPU çekirdeğinde sürenin çoğu modelin soruyu okumasına gidiyor. Sıradaki ölçüm bulut modeliyle karşılaştırma.
 
 ## Geliştirme
 

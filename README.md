@@ -105,9 +105,10 @@ Measured on the public demo (gemma3:1b, 2 CPU cores, no GPU, 29 November 2026):
 |---|---|---|---|---|---|---|---|
 | 6 passages, no format example | 42% | 42% | 17% | 80% | 47% | 26.7 s | 28.4 s |
 | 3 passages, one citation example | 81% | 11% | 8% | 80% | 76% | 19.5 s | 24.1 s |
-| same, off-topic example (live now) | 81% | 0% | 19% | 70% | 90% | 19.9 s | 23.4 s |
+| same, off-topic example | 81% | 0% | 19% | 70% | 90% | 19.9 s | 23.4 s |
+| **Claude Haiku 5.5, same 3 passages (live default)** | **100%** | 0% | 0% | **100%** | **100%** | **0.7 s** | **0.8 s** |
 
-Search was never the problem: the right passage was in the prompt for every question. A 1B model gets lost in six passages and skips citations unless it sees the format once; cutting to three passages and showing one example doubled the correct answers. The first example sentence leaked into answers; an off-topic one does not, but the model then stopped saying "not in the documents" and guessed instead. A 1B model on two cores is at its limit here. Latency on two CPU cores is mostly the model reading the prompt. A cloud model comparison is the next run.
+Search was never the problem: the right passage was in the prompt for every question. A 1B model gets lost in six passages and skips citations unless it sees the format once; cutting to three passages and showing one example doubled the correct answers. The first example sentence leaked into answers; an off-topic one does not, but the model then stopped saying "not in the documents" and guessed instead. A 1B model on two cores is at its limit here. With the same search and prompt, Claude Haiku 5.5 answered all 46 correctly, caught every trap and cost about 1.5 cents per 100 questions (54,860 input and 2,524 output tokens for the run). The demo now answers with Haiku under a daily cap; the local model stays selectable. Grading is string matching on a small, fictional set, so read 100% as "no misses here", not as a guarantee. Latency on two CPU cores is mostly the model reading the prompt. A cloud model comparison is the next run.
 
 ## Development
 
