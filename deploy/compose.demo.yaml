@@ -13,7 +13,14 @@ services:
       ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
       Dayanak__DemoMode: "true"
       Dayanak__SeedDirectory: /app/samples
-      Dayanak__Chat__Provider: Ollama
+      # Claude is offered only when the key is set in Coolify; the local model stays selectable either way.
+      Dayanak__Chat__Provider: ${DEMO_CHAT_PROVIDER:-Ollama}
+      Dayanak__Chat__AnthropicModel: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+      Dayanak__Providers__AnthropicApiKey: ${ANTHROPIC_API_KEY:-}
+      # Hard daily cap on the key owner's bill (UTC days); prices are Claude Haiku 5.5's, per million tokens.
+      Dayanak__Limits__CloudUsdPerDay: ${CLOUD_USD_PER_DAY:-1}
+      Dayanak__Limits__CloudInputUsdPerMTok: ${CLOUD_INPUT_USD_PER_MTOK:-0.10}
+      Dayanak__Limits__CloudOutputUsdPerMTok: ${CLOUD_OUTPUT_USD_PER_MTOK:-0.50}
       Dayanak__Chat__OllamaModel: ${OLLAMA_CHAT_MODEL:-gemma3:1b}
       Dayanak__Chat__MaxOutputTokens: "400"
       # Fewer passages: on 2 CPU cores reading the prompt dominates latency, and small models get lost in long context.

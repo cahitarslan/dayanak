@@ -32,3 +32,9 @@ CREATE TABLE IF NOT EXISTS chunks (
 
 CREATE INDEX IF NOT EXISTS chunks_terms_idx ON chunks USING gin (terms);
 CREATE INDEX IF NOT EXISTS chunks_document_idx ON chunks (document_id);
+
+-- Money spent on cloud models per UTC day, for the optional daily cap (Limits.CloudUsdPerDay).
+CREATE TABLE IF NOT EXISTS cloud_spend (
+    day date    PRIMARY KEY,
+    usd numeric NOT NULL
+);

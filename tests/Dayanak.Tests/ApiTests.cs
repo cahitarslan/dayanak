@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 using Testcontainers.PostgreSql;
 using Dayanak.Llm;
 using Dayanak.Options;
@@ -20,9 +21,10 @@ public sealed class PostgresFixture : IAsyncLifetime
     public Task DisposeAsync() => Container.DisposeAsync().AsTask();
 }
 
-public sealed class DayanakFactory(string connectionString, IReadOnlyDictionary<string, string?>? settings = null, bool withEmbedder = true) : WebApplicationFactory<Program>
+public sealed class DayanakFactory(string connectionString, IReadOnlyDictionary<string, string?>? settings = null, bool withEmbedder = true,
+    ChatProviderKind chatKind = ChatProviderKind.Ollama) : WebApplicationFactory<Program>
 {
-    public FakeChat Chat { get; } = new();
+    public FakeChat Chat { get; } = new(chatKind);
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -32,7 +34,7 @@ public sealed class DayanakFactory(string connectionString, IReadOnlyDictionary<
         builder.ConfigureTestServices(s =>
         {
             if (withEmbedder) s.AddSingleton<IEmbedder, FakeEmbedder>();
-            s.AddSingleton(new ChatProviders([Chat], ChatProviderKind.Ollama));
+            s.AddSingleton(new ChatProviders([Chat], chatKind));
         });
     }
 }
@@ -99,6 +101,38 @@ public class ApiTests(PostgresFixture pg) : IClassFixture<PostgresFixture>
         Assert.Equal([1], done.GetProperty("cited").EnumerateArray().Select(c => c.GetInt32()));
         Assert.True(done.GetProperty("answered").GetBoolean());
         Assert.Contains("<kaynak no=\"1\"", app.Chat.LastUserPrompt);
+    }
+
+    [Fact]
+    public async Task Cloud_model_stops_answering_once_the_daily_budget_is_spent()
+    {
+        // Own database: the spend table and the extra document must not leak into the other tests.
+        var cs = new NpgsqlConnectionStringBuilder(pg.Container.GetConnectionString());
+        await using (var admin = new NpgsqlConnection(cs.ConnectionString))
+        {
+            await admin.OpenAsync();
+            await using var create = new NpgsqlCommand("CREATE DATABASE budget_test", admin);
+            await create.ExecuteNonQueryAsync();
+        }
+        cs.Database = "budget_test";
+
+        // The fake reports 120 input + 8 output tokens: at 1000 USD per million that is 0.128 USD, over a 0.1 USD cap.
+        await using var app = new DayanakFactory(cs.ConnectionString, new Dictionary<string, string?>
+        {
+            ["Dayanak:Limits:CloudUsdPerDay"] = "0.1",
+            ["Dayanak:Limits:CloudInputUsdPerMTok"] = "1000",
+            ["Dayanak:Limits:CloudOutputUsdPerMTok"] = "1000",
+        }, chatKind: ChatProviderKind.Anthropic);
+        var client = app.CreateClient();
+        var upload = await client.PostAsync("/api/documents", FileForm("bilgi-guvenligi-politikasi.pdf"));
+        Assert.Equal(HttpStatusCode.Created, upload.StatusCode);
+        await WaitUntilReadyAsync(client, 1);
+
+        Assert.Equal("done", (await AskAsync(client, "Kişisel USB bellek kullanılabilir mi?")).Last().Event);
+
+        var second = await AskAsync(client, "Kişisel USB bellek kullanılabilir mi?");
+        Assert.Equal("error", second.Last().Event);
+        Assert.Contains("bütçe", second.Last().Data.GetProperty("message").GetString(), StringComparison.Ordinal);
     }
 
     [Fact]

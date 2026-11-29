@@ -19,7 +19,7 @@ public sealed record ErrorEvent(string Message) : AnswerEvent;
 public sealed record SourceView(int No, Guid DocumentId, string Document, int? Page, string? Heading, string Text);
 
 /// <summary>Retrieve, then let the chosen model write an answer from those passages only, streamed as it is written.</summary>
-public sealed class AnswerService(HybridSearch search, ChatProviders providers, Telemetry telemetry, ILogger<AnswerService> log)
+public sealed class AnswerService(HybridSearch search, ChatProviders providers, CloudBudget budget, Telemetry telemetry, ILogger<AnswerService> log)
 {
     public async IAsyncEnumerable<AnswerEvent> AskAsync(string question, ChatProviderKind? kind, [EnumeratorCancellation] CancellationToken ct)
     {
@@ -27,6 +27,14 @@ public sealed class AnswerService(HybridSearch search, ChatProviders providers, 
         if (provider is null)
         {
             yield return new ErrorEvent($"'{kind}' bu kurulumda tanımlı değil.");
+            yield break;
+        }
+
+        var cloud = provider.Kind != ChatProviderKind.Ollama;
+        if (cloud && await budget.IsExhaustedAsync(ct))
+        {
+            telemetry.Questions.Add(1, new("provider", provider.Kind.ToString()), new("outcome", "budget_exhausted"));
+            yield return new ErrorEvent("Bugün bulut modeli için ayrılan bütçe doldu. Yerel modeli seçerek deneyebilirsin.");
             yield break;
         }
 
@@ -79,6 +87,9 @@ public sealed class AnswerService(HybridSearch search, ChatProviders providers, 
                 output = update.OutputTokens ?? output;
             }
         }
+
+        // Charged even when the stream failed midway: the tokens were still billed.
+        if (cloud) await budget.ChargeAsync(budget.CostUsd(input, output), CancellationToken.None);
 
         if (error is not null)
         {

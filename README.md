@@ -62,7 +62,7 @@ open http://localhost:8080
 
 The library starts with five documents of a fictional company (staff handbook, travel policy, security policy, claims procedure, privacy notice) so there is something to ask right away. Set `DAYANAK_SEED_DIRECTORY=` to start empty.
 
-To use a cloud model with your own key, set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in `.env`. The UI then shows a model picker and tells the user, per question, whether anything leaves the server.
+To use a cloud model with your own key, set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in `.env`. The UI then shows a model picker and tells the user, per question, whether anything leaves the server. To keep a public installation from running up the bill, `Dayanak__Limits__CloudUsdPerDay` sets a daily spending cap (with the model's prices in `CloudInputUsdPerMTok` / `CloudOutputUsdPerMTok`); once it is reached, cloud questions are refused until the next UTC day and the local model keeps answering.
 
 | Setting (`.env`) | Default | Notes |
 |---|---|---|

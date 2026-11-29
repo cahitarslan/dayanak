@@ -25,9 +25,9 @@ public sealed class FakeEmbedder : IEmbedder
 }
 
 /// <summary>Answers with the first source's first sentence and cites it, so tests can check the plumbing end to end.</summary>
-public sealed class FakeChat : IChatProvider
+public sealed class FakeChat(ChatProviderKind kind = ChatProviderKind.Ollama) : IChatProvider
 {
-    public ChatProviderKind Kind => ChatProviderKind.Ollama;
+    public ChatProviderKind Kind => kind;
     public string Model => "fake-model";
     public string? LastUserPrompt { get; private set; }
 

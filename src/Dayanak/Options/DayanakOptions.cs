@@ -61,6 +61,12 @@ public sealed class LimitOptions
     [Range(10, 4000)] public int MaxQuestionChars { get; set; } = 500;
     [Range(1, 10000)] public int QuestionsPerMinutePerIp { get; set; } = 20;
     [Range(1, 100000)] public int QuestionsPerDayPerIp { get; set; } = 500;
+
+    /// <summary>Daily cap on cloud model spending in USD (UTC days). 0 means no cap. Local models are never capped.</summary>
+    [Range(0, 100000)] public decimal CloudUsdPerDay { get; set; }
+    /// <summary>Price of the capped cloud model per million tokens; used only to count spending against the cap.</summary>
+    [Range(0, 1000)] public decimal CloudInputUsdPerMTok { get; set; }
+    [Range(0, 1000)] public decimal CloudOutputUsdPerMTok { get; set; }
 }
 
 /// <summary>Keys always belong to the company running Dayanak. Nothing is baked into the image.</summary>

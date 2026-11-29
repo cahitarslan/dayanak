@@ -32,6 +32,8 @@ builder.Services.AddSingleton<DocumentStore>();
 builder.Services.AddSingleton<IngestionQueue>();
 builder.Services.AddSingleton<Telemetry>();
 builder.Services.AddSingleton<HybridSearch>();
+builder.Services.AddSingleton<CloudBudget>();
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AnswerService>();
 builder.Services.AddHostedService<IngestionWorker>();
 

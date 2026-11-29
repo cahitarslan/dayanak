@@ -60,7 +60,7 @@ docker compose up -d        # ilk açılışta yaklaşık 4 GB model iner
 
 Kütüphane kurgusal bir şirketin beş belgesiyle açılır (personel yönetmeliği, masraf politikası, bilgi güvenliği politikası, hasar prosedürü, aydınlatma metni); ilk andan sorulacak bir şey olur. Boş başlamak için `DAYANAK_SEED_DIRECTORY=` yapın.
 
-Kendi anahtarınızla bulut modeli kullanmak için `.env` içine `ANTHROPIC_API_KEY` ya da `OPENAI_API_KEY` girin. Arayüzde model seçici çıkar ve her soruda verinin sunucudan çıkıp çıkmadığı yazılır.
+Kendi anahtarınızla bulut modeli kullanmak için `.env` içine `ANTHROPIC_API_KEY` ya da `OPENAI_API_KEY` girin. Arayüzde model seçici çıkar ve her soruda verinin sunucudan çıkıp çıkmadığı yazılır. Herkese açık bir kurulumda faturanın kabarmaması için `Dayanak__Limits__CloudUsdPerDay` günlük harcama tavanı koyar (modelin fiyatı `CloudInputUsdPerMTok` / `CloudOutputUsdPerMTok` ile verilir); tavan dolunca bulut soruları UTC gününün sonuna kadar reddedilir, yerel model cevap vermeye devam eder.
 
 | Ayar (`.env`) | Varsayılan | Not |
 |---|---|---|
