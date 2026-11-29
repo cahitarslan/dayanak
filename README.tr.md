@@ -95,7 +95,16 @@ dotnet run --project eval/Dayanak.Eval -- run --providers Ollama,Anthropic # tam
 
 Rapor; doğru, reddedilen ve yanlış cevapları, yakalanan tuzakları, kaynağın doğru belgeyi gösterip göstermediğini, ilk kelime ve toplam süreyi (p50/p90) ve 100 soru başına maliyeti listeler. Her cevap yanında JSON Lines olarak saklanır.
 
-İlk sonuç: yalnız kelime araması, 36 sorunun 35'inde (%97) cevabın geçtiği parçayı ilk altıya koyuyor. Kaçırılan soru "16 yıldır çalışıyorum, kaç gün iznim var?"; belgede "15 yıl ve daha fazla" yazıyor ve burada ancak anlam araması yardımcı olabilir. Model karşılaştırmaları gerçek donanımda çalıştırılınca `eval/results/` altında yayımlanacak.
+İlk sonuç: yalnız kelime araması, 36 sorunun 35'inde (%97) cevabın geçtiği parçayı ilk altıya koyuyor. Kaçırılan soru "16 yıldır çalışıyorum, kaç gün iznim var?"; belgede "15 yıl ve daha fazla" yazıyor ve burada ancak anlam araması yardımcı olabilir. Karma arama (kelime + bge-m3) 36 sorunun hepsinde buluyor.
+
+Herkese açık demoda ölçüldü (gemma3:1b, 2 CPU çekirdeği, GPU yok, 29 Kasım 2026):
+
+| Kurulum | Doğru | Reddetti | Yanlış | Tuzak yakalandı | Doğru belgeyi gösterdi | İlk kelime p50 | Toplam p50 |
+|---|---|---|---|---|---|---|---|
+| 6 parça, biçim örneği yok | %42 | %42 | %17 | %80 | %47 | 26,7 sn | 28,4 sn |
+| 3 parça, tek kaynak örneği | %81 | %11 | %8 | %80 | %76 | 19,5 sn | 24,1 sn |
+
+Sorun hiçbir zaman arama değildi: doğru parça her soruda modelin önündeydi. 1B'lik model altı parçada kayboluyor ve biçimi bir kez görmezse kaynak yazmıyor; parçaları üçe indirip tek örnek göstermek doğru cevapları ikiye katladı. İki CPU çekirdeğinde sürenin çoğu modelin soruyu okumasına gidiyor. Sıradaki ölçüm bulut modeliyle karşılaştırma.
 
 ## Geliştirme
 

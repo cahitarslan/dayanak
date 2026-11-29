@@ -97,7 +97,16 @@ dotnet run --project eval/Dayanak.Eval -- run --providers Ollama,Anthropic # ful
 
 The report lists correct, declined and wrong answers, traps caught, whether the citation points at the right document, first-token and total latency (p50/p90) and cost per 100 questions. Every answer is stored as JSON Lines next to it.
 
-First result: keyword search alone puts the passage with the answer in the top six for 35 of 36 questions (97%). The miss is "16 yıldır çalışıyorum, kaç gün iznim var?", where the document says "15 yıl ve daha fazla" and only the vector leg can help. Model comparisons will be published in `eval/results/` once they are run on real hardware.
+First result: keyword search alone puts the passage with the answer in the top six for 35 of 36 questions (97%). The miss is "16 yıldır çalışıyorum, kaç gün iznim var?", where the document says "15 yıl ve daha fazla" and only the vector leg can help. Hybrid search (keyword + bge-m3) finds it for all 36.
+
+Measured on the public demo (gemma3:1b, 2 CPU cores, no GPU, 29 November 2026):
+
+| Setup | Correct | Declined | Wrong | Traps caught | Cites right doc | First token p50 | Total p50 |
+|---|---|---|---|---|---|---|---|
+| 6 passages, no format example | 42% | 42% | 17% | 80% | 47% | 26.7 s | 28.4 s |
+| 3 passages, one citation example | 81% | 11% | 8% | 80% | 76% | 19.5 s | 24.1 s |
+
+Search was never the problem: the right passage was in the prompt for every question. A 1B model gets lost in six passages and skips citations unless it sees the format once; cutting to three passages and showing one example doubled the correct answers. Latency on two CPU cores is mostly the model reading the prompt. A cloud model comparison is the next run.
 
 ## Development
 
