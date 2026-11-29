@@ -6,6 +6,7 @@ using Dayanak.Answering;
 using Dayanak.Ingestion;
 using Dayanak.Llm;
 using Dayanak.Options;
+using Dayanak.Search;
 using Dayanak.Storage;
 
 namespace Dayanak.Api;
@@ -17,7 +18,8 @@ public sealed record InfoView(bool DemoMode, bool UploadsEnabled, bool AdminKeyR
 
 public static class Endpoints
 {
-    public const string AskRateLimitPath = "/api/ask";
+    /// <summary>Paths that cost model time and are rate limited per IP.</summary>
+    public static readonly string[] RateLimitedPaths = ["/api/ask", "/api/search"];
 
     public static void MapDayanak(this WebApplication app)
     {
@@ -43,6 +45,16 @@ public static class Endpoints
         api.MapPost("/documents", UploadAsync).AddEndpointFilter(AdminOnly).DisableAntiforgery();
         api.MapDelete("/documents/{id:guid}", async (Guid id, DocumentStore store, CancellationToken ct) =>
             await store.DeleteAsync(id, ct) ? Results.NoContent() : Results.NotFound()).AddEndpointFilter(AdminOnly);
+
+        // Search only, no model: what the keyword + vector legs return for a question. Used by the eval's recall check.
+        api.MapGet("/search", async (string q, HybridSearch search, CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(q) || q.Length > 500) return Results.Problem("q 1-500 karakter olmalı.", statusCode: 400);
+            var found = await search.SearchAsync(q.Trim(), ct);
+            return Results.Ok(new SourcesEvent(
+                found.Passages.Select((p, i) => new SourceView(i + 1, p.DocumentId, p.DocumentTitle, p.Page, p.Heading, p.Text)).ToList(),
+                found.UsedVectors, found.ElapsedMs));
+        });
 
         api.MapPost("/ask", (AskRequest request, AnswerService answers, IOptions<DayanakOptions> o, CancellationToken ct) =>
         {

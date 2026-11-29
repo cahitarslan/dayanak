@@ -117,7 +117,7 @@ app.Run();
 
 static PartitionedRateLimiter<HttpContext> PerIp(TimeSpan window, int permits, string suffix) =>
     PartitionedRateLimiter.Create<HttpContext, string>(ctx =>
-        ctx.Request.Path.StartsWithSegments(Endpoints.AskRateLimitPath)
+        Endpoints.RateLimitedPaths.Any(p => ctx.Request.Path.StartsWithSegments(p))
             ? RateLimitPartition.GetFixedWindowLimiter($"{ctx.Connection.RemoteIpAddress}:{suffix}",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = window, QueueLimit = 0 })
             : RateLimitPartition.GetNoLimiter("none"));

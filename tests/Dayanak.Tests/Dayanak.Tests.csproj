@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Dayanak/Dayanak.csproj" />
+    <ProjectReference Include="../../eval/Dayanak.Eval/Dayanak.Eval.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

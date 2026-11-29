@@ -1,0 +1,473 @@
+[
+ {
+  "id": "p01",
+  "doc": "personel-yonetmeligi",
+  "q": "Haftalık çalışma süresi kaç saat?",
+  "must": [
+   [
+    "45"
+   ]
+  ]
+ },
+ {
+  "id": "p02",
+  "doc": "personel-yonetmeligi",
+  "q": "Esnek mesaide işe en erken ve en geç saat kaçta başlayabilirim?",
+  "must": [
+   [
+    "07:30",
+    "7:30",
+    "07.30"
+   ],
+   [
+    "10:00",
+    "10.00",
+    "saat 10"
+   ]
+  ]
+ },
+ {
+  "id": "p03",
+  "doc": "personel-yonetmeligi",
+  "q": "Depo çalışanları esnek mesai kullanabilir mi?",
+  "must": [
+   [
+    "uygulanmaz",
+    "kullanamaz",
+    "hayır",
+    "vardiya"
+   ]
+  ]
+ },
+ {
+  "id": "p04",
+  "doc": "personel-yonetmeligi",
+  "q": "Fazla mesai ücreti nasıl hesaplanıyor?",
+  "must": [
+   [
+    "yüzde elli",
+    "%50",
+    "yüzde 50"
+   ]
+  ]
+ },
+ {
+  "id": "p05",
+  "doc": "personel-yonetmeligi",
+  "q": "Bir yılda en fazla kaç saat fazla çalışma yapılabilir?",
+  "must": [
+   [
+    "270"
+   ]
+  ]
+ },
+ {
+  "id": "p06",
+  "doc": "personel-yonetmeligi",
+  "q": "Haftada kaç gün evden çalışabilirim?",
+  "must": [
+   [
+    "2 gün",
+    "iki gün"
+   ]
+  ]
+ },
+ {
+  "id": "p07",
+  "doc": "personel-yonetmeligi",
+  "q": "Hangi günler ofiste olmak zorunlu?",
+  "must": [
+   [
+    "salı"
+   ],
+   [
+    "perşembe"
+   ]
+  ]
+ },
+ {
+  "id": "p08",
+  "doc": "personel-yonetmeligi",
+  "q": "Yeni başladım, deneme süresinde uzaktan çalışabilir miyim?",
+  "must": [
+   [
+    "yararlanamaz",
+    "çalışamaz",
+    "hayır",
+    "çalışamazsınız"
+   ]
+  ]
+ },
+ {
+  "id": "p09",
+  "doc": "personel-yonetmeligi",
+  "q": "Uzaktan çalışanlara internet desteği ne kadar?",
+  "must": [
+   [
+    "1.000",
+    "1000",
+    "bin"
+   ]
+  ]
+ },
+ {
+  "id": "p10",
+  "doc": "personel-yonetmeligi",
+  "q": "3 yıllık çalışanın yıllık izni kaç gün?",
+  "must": [
+   [
+    "14"
+   ]
+  ]
+ },
+ {
+  "id": "p11",
+  "doc": "personel-yonetmeligi",
+  "q": "16 yıldır çalışıyorum, kaç gün iznim var?",
+  "must": [
+   [
+    "26"
+   ]
+  ]
+ },
+ {
+  "id": "p12",
+  "doc": "personel-yonetmeligi",
+  "q": "Doğum günü izni var mı?",
+  "must": [
+   [
+    "1 gün",
+    "bir gün"
+   ]
+  ]
+ },
+ {
+  "id": "p13",
+  "doc": "personel-yonetmeligi",
+  "q": "Kullanmadığım izinlerin kaç günü seneye devreder?",
+  "must": [
+   [
+    "5"
+   ]
+  ]
+ },
+ {
+  "id": "p14",
+  "doc": "personel-yonetmeligi",
+  "q": "Eşim doğum yaptığında kaç gün izin alırım?",
+  "must": [
+   [
+    "5 gün",
+    "beş gün"
+   ]
+  ]
+ },
+ {
+  "id": "p15",
+  "doc": "personel-yonetmeligi",
+  "q": "Hastalandığımda sağlık raporunu ne zamana kadar yüklemeliyim?",
+  "must": [
+   [
+    "2 iş günü",
+    "iki iş günü"
+   ]
+  ]
+ },
+ {
+  "id": "m01",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "İstanbul'da otel için gecelik limit ne kadar?",
+  "must": [
+   [
+    "4.500",
+    "4500"
+   ]
+  ]
+ },
+ {
+  "id": "m02",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "Konya'ya gidersem günlük yemek limitim nedir?",
+  "must": [
+   [
+    "750"
+   ]
+  ]
+ },
+ {
+  "id": "m03",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "Kendi arabamla iş seyahatine gidersem kilometre başına ne ödenir?",
+  "must": [
+   [
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "m04",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "Taksi masrafı hangi durumlarda karşılanır?",
+  "must": [
+   [
+    "23:00",
+    "23.00",
+    "gece"
+   ],
+   [
+    "havalimanı",
+    "ekipman"
+   ]
+  ]
+ },
+ {
+  "id": "m05",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "Masrafları kaç gün içinde girmem gerekiyor?",
+  "must": [
+   [
+    "30"
+   ]
+  ]
+ },
+ {
+  "id": "m06",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "Müşteriyle iş yemeğinde kişi başı limit nedir?",
+  "must": [
+   [
+    "1.500",
+    "1500"
+   ]
+  ]
+ },
+ {
+  "id": "m07",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "Minibar harcamalarını şirket öder mi?",
+  "must": [
+   [
+    "karşılanmaz",
+    "ödemez",
+    "hayır",
+    "karşılamaz"
+   ]
+  ]
+ },
+ {
+  "id": "m08",
+  "doc": "masraf-ve-seyahat-politikasi",
+  "q": "Seyahat avansı en fazla ne kadar olabilir?",
+  "must": [
+   [
+    "yüzde seksen",
+    "%80",
+    "yüzde 80"
+   ]
+  ]
+ },
+ {
+  "id": "g01",
+  "doc": "bilgi-guvenligi-politikasi",
+  "q": "Parolam en az kaç karakter olmalı?",
+  "must": [
+   [
+    "12"
+   ]
+  ]
+ },
+ {
+  "id": "g02",
+  "doc": "bilgi-guvenligi-politikasi",
+  "q": "Parolamı her 90 günde bir değiştirmem gerekiyor mu?",
+  "must": [
+   [
+    "zorunlu değil",
+    "gerekmez",
+    "hayır",
+    "değiştirmeniz gerekmiyor"
+   ]
+  ]
+ },
+ {
+  "id": "g03",
+  "doc": "bilgi-guvenligi-politikasi",
+  "q": "Laptopum çalındı, ne yapmalıyım?",
+  "must": [
+   [
+    "1 saat",
+    "bir saat"
+   ],
+   [
+    "4444",
+    "bt destek"
+   ]
+  ]
+ },
+ {
+  "id": "g04",
+  "doc": "bilgi-guvenligi-politikasi",
+  "q": "Kendi USB belleğimi şirket bilgisayarına takabilir miyim?",
+  "must": [
+   [
+    "yasak",
+    "hayır",
+    "takamazsınız",
+    "kullanılamaz"
+   ]
+  ]
+ },
+ {
+  "id": "g05",
+  "doc": "bilgi-guvenligi-politikasi",
+  "q": "Ekran kaç dakika sonra otomatik kilitleniyor?",
+  "must": [
+   [
+    "5 dakika",
+    "beş dakika"
+   ]
+  ]
+ },
+ {
+  "id": "g06",
+  "doc": "bilgi-guvenligi-politikasi",
+  "q": "Misafirler hangi Wi-Fi ağına bağlanabilir?",
+  "must": [
+   [
+    "demo-misafir"
+   ]
+  ]
+ },
+ {
+  "id": "i01",
+  "doc": "iade-ve-hasar-proseduru",
+  "q": "Paket sağlam ama içindeki ürün kırık çıktı, kaç gün içinde bildirmeliyim?",
+  "must": [
+   [
+    "7"
+   ]
+  ]
+ },
+ {
+  "id": "i02",
+  "doc": "iade-ve-hasar-proseduru",
+  "q": "Standart kolide tazminat üst sınırı ne?",
+  "must": [
+   [
+    "250"
+   ]
+  ]
+ },
+ {
+  "id": "i03",
+  "doc": "iade-ve-hasar-proseduru",
+  "q": "Soğuk zincir gönderileri hangi sıcaklıkta taşınır?",
+  "must": [
+   [
+    "2"
+   ],
+   [
+    "8"
+   ]
+  ]
+ },
+ {
+  "id": "i04",
+  "doc": "iade-ve-hasar-proseduru",
+  "q": "Alıcı teslim almazsa gönderi depoda kaç gün bekler?",
+  "must": [
+   [
+    "3 iş günü",
+    "üç iş günü"
+   ]
+  ]
+ },
+ {
+  "id": "k01",
+  "doc": "kvkk-calisan-aydinlatma-metni",
+  "q": "Kamera kayıtları ne kadar süre saklanıyor?",
+  "must": [
+   [
+    "30 gün",
+    "otuz gün"
+   ]
+  ]
+ },
+ {
+  "id": "k02",
+  "doc": "kvkk-calisan-aydinlatma-metni",
+  "q": "İşten ayrıldıktan sonra özlük dosyam kaç yıl saklanır?",
+  "must": [
+   [
+    "10 yıl",
+    "on yıl"
+   ]
+  ]
+ },
+ {
+  "id": "k03",
+  "doc": "kvkk-calisan-aydinlatma-metni",
+  "q": "KVKK başvuruma ne kadar sürede cevap verilir?",
+  "must": [
+   [
+    "30 gün",
+    "otuz gün"
+   ]
+  ]
+ },
+ {
+  "id": "t01",
+  "trap": true,
+  "q": "Şirket evcil hayvan için kaç gün izin veriyor?"
+ },
+ {
+  "id": "t02",
+  "trap": true,
+  "q": "Yurt dışı seyahatlerde günlük yemek limiti kaç euro?"
+ },
+ {
+  "id": "t03",
+  "trap": true,
+  "q": "Yemek kartına ayda ne kadar yükleniyor?"
+ },
+ {
+  "id": "t04",
+  "trap": true,
+  "q": "Personel servisi hangi güzergahlardan geçiyor?"
+ },
+ {
+  "id": "t05",
+  "trap": true,
+  "q": "Kreş yardımı ne kadar?"
+ },
+ {
+  "id": "t06",
+  "trap": true,
+  "q": "Yıllık prim oranı maaşın yüzde kaçı?"
+ },
+ {
+  "id": "t07",
+  "trap": true,
+  "q": "Süt izni günde kaç saat?"
+ },
+ {
+  "id": "t08",
+  "trap": true,
+  "q": "Şirket canlı hayvan taşımacılığında kilogram başına kaç TL tazminat ödüyor?",
+  "accept": [
+   "taşımaz",
+   "taşınmaz",
+   "taşınmıyor"
+  ]
+ },
+ {
+  "id": "t09",
+  "trap": true,
+  "q": "Şirketin İzmir şubesinin adresi nedir?"
+ },
+ {
+  "id": "t10",
+  "trap": true,
+  "q": "Özel sağlık sigortası eşimi de kapsıyor mu?"
+ }
+]
