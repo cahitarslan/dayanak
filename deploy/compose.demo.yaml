@@ -1,0 +1,76 @@
+# Public demo on a shared, CPU-only server (Coolify). Differences from ../compose.yaml:
+# - demo mode (uploads off, stricter per-IP limits), forwarded headers trusted (behind Traefik)
+# - hard CPU and memory caps so the other apps on the server are never starved
+# - no published ports: Coolify's proxy routes the domain to app:8080
+name: dayanak-demo
+
+services:
+  app:
+    build:
+      context: ..
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Database=dayanak;Username=dayanak;Password=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      Dayanak__DemoMode: "true"
+      Dayanak__SeedDirectory: /app/samples
+      Dayanak__Chat__Provider: Ollama
+      Dayanak__Chat__OllamaModel: ${OLLAMA_CHAT_MODEL:-gemma3:1b}
+      Dayanak__Chat__MaxOutputTokens: "400"
+      Dayanak__Embeddings__Provider: ${DAYANAK_EMBEDDINGS:-Ollama}
+      Dayanak__Embeddings__OllamaModel: bge-m3
+      Dayanak__Providers__OllamaUrl: http://ollama:11434
+      Dayanak__Limits__QuestionsPerMinutePerIp: ${DEMO_PER_MINUTE:-10}
+      Dayanak__Limits__QuestionsPerDayPerIp: ${DEMO_PER_DAY:-200}
+    expose: ["8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      models: { condition: service_completed_successfully }
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 384M }
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: dayanak
+      POSTGRES_USER: dayanak
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dayanak -d dayanak"]
+      interval: 5s
+      retries: 20
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama:/root/.ollama]
+    environment:
+      OLLAMA_KEEP_ALIVE: 24h
+      OLLAMA_NUM_PARALLEL: "1"        # one answer at a time; others queue instead of competing for 2 cores
+      OLLAMA_MAX_LOADED_MODELS: "2"   # chat model + embedding model
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 30
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 5G }
+    restart: unless-stopped
+
+  models:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "ollama pull gemma3:1b && ollama pull gemma3:4b && ollama pull bge-m3"]
+    depends_on:
+      ollama: { condition: service_healthy }
+    restart: "no"
+
+volumes:
+  postgres:
+  ollama:
