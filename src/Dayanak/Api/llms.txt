@@ -1,0 +1,20 @@
+# Dayanak
+
+> Şirketin kendi sunucusunda çalışan, Türkçe belgelerden kaynak göstererek cevap veren açık kaynak soru-cevap kutusu. PDF, Word, Markdown ve metin belgeleri yüklenir; sorulan sorunun cevabındaki her cümle geldiği pasajı gösterir. İlgili pasaj bulunamazsa model hiç çağrılmaz ve cevap "belgelerde yok" olur. Slogan: "Her cevabın bir dayanağı var."
+
+## Nasıl çalışır
+- Belgeler parçalara bölünür; arama, Türkçe kök bulmalı kelime aramasıyla anlam aramasını (bge-m3) birleştirir (Reciprocal Rank Fusion).
+- Seçilen pasajlar dil modeline verilir; cevap numaralı kaynaklarla akış hâlinde gelir.
+- Varsayılan model yerel çalışır (Ollama); belgeler şirketin sunucusundan çıkmaz. İstenirse şirketin kendi anahtarıyla Claude ya da OpenAI eklenir; bulut harcaması için günlük tavan vardır.
+- Kurulum Docker Compose ile: uygulama, PostgreSQL + pgvector ve Ollama.
+
+## Ölçüm
+46 Türkçe soruluk açık ölçüm seti (36 cevaplı, 10 tuzak soru) repoda. Demo sunucusunda (2 çekirdek, ekran kartı yok) 1B parametrelik yerel model (gemma3:1b) soruların %81'ini doğru cevapladı; aynı aramayla Claude Haiku 5.5 46 sorunun 46'sını doğru cevapladı ve tuzakların hepsini yakaladı.
+
+## Bağlantılar
+- [Demo]({{baseUrl}}): kurgusal "Demo Lojistik A.Ş." belgeleriyle soru sorulabilir; yükleme kapalı.
+- [Nasıl çalışır?]({{baseUrl}}nasil-calisir.html): bir sorunun kaynaklı cevaba dönüşmesini adım adım gösteren etkileşimli sayfa.
+- [Kaynak kod](https://github.com/cahitarslan/dayanak): C#, .NET 10, ASP.NET Core, PostgreSQL, pgvector, Ollama. MIT lisanslı.
+
+## Geliştiren
+Cahit Arslan, Ankara: https://cahitarslan.com/

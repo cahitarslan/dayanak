@@ -70,6 +70,7 @@ To use a cloud model with your own key, set `ANTHROPIC_API_KEY` or `OPENAI_API_K
 | `OLLAMA_EMBED_MODEL` | `bge-m3` | Multilingual, 1024 dimensions |
 | `DAYANAK_ADMIN_KEY` | empty | Required for uploads and deletes when set. Leave empty only on a trusted network. |
 | `DAYANAK_DEMO_MODE` | `false` | Public demo: uploads off, strict per-IP limits |
+| `DAYANAK_PUBLIC_URL` | empty | Set only if search engines should index this server: serves `sitemap.xml` and `llms.txt` and allows crawling. Empty keeps it out of search (`robots.txt` disallows all, `X-Robots-Tag: noindex`). |
 | `DAYANAK_EMBEDDINGS` | `Ollama` | `None` for keyword search only, `OpenAI` with your key |
 
 Behind a reverse proxy, set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` so rate limits see the real client IP.

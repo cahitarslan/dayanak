@@ -12,6 +12,8 @@ services:
       ConnectionStrings__Postgres: Host=postgres;Database=dayanak;Username=dayanak;Password=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
       Dayanak__DemoMode: "true"
+      # Indexable by search engines: robots.txt allows crawling, sitemap.xml and llms.txt are served.
+      Dayanak__PublicUrl: ${DAYANAK_PUBLIC_URL:-https://dayanak.cahitarslan.com}
       Dayanak__SeedDirectory: /app/samples
       # Claude is offered only when the key is set in Coolify; the local model stays selectable either way.
       Dayanak__Chat__Provider: ${DEMO_CHAT_PROVIDER:-Ollama}

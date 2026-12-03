@@ -68,6 +68,7 @@ Kendi anahtarınızla bulut modeli kullanmak için `.env` içine `ANTHROPIC_API_
 | `OLLAMA_EMBED_MODEL` | `bge-m3` | Çok dilli, 1024 boyut |
 | `DAYANAK_ADMIN_KEY` | boş | Doluysa belge yükleme ve silme için gerekir. Yalnızca güvenilir ağda boş bırakın. |
 | `DAYANAK_DEMO_MODE` | `false` | Herkese açık demo: yükleme kapalı, IP başına sıkı sınır |
+| `DAYANAK_PUBLIC_URL` | boş | Yalnız arama motorlarının bu sunucuyu dizinlemesi isteniyorsa verilir: `sitemap.xml` ve `llms.txt` sunulur, taramaya izin verilir. Boşken sunucu aramalarda çıkmaz (`robots.txt` her şeyi kapatır, `X-Robots-Tag: noindex`). |
 | `DAYANAK_EMBEDDINGS` | `Ollama` | Yalnız kelime araması için `None`, kendi anahtarınızla `OpenAI` |
 
 Ters vekil sunucunun (reverse proxy) arkasında `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` yapın; sınırlar gerçek istemci IP'sine göre işlesin.
