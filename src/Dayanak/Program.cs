@@ -110,10 +110,12 @@ app.Use(async (ctx, next) =>
     h.ContentSecurityPolicy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'";
     await next();
 });
+app.UseNoIndexUnlessPublic(startup);
 app.UseRateLimiter();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.MapHealthChecks("/health");
+app.MapDiscovery();
 app.MapDayanak();
 app.Run();
 

@@ -11,6 +11,7 @@ services:
       ConnectionStrings__Postgres: Host=postgres;Database=dayanak;Username=dayanak;Password=${POSTGRES_PASSWORD:-dayanak}
       Dayanak__AdminKey: ${DAYANAK_ADMIN_KEY:-}
       Dayanak__DemoMode: ${DAYANAK_DEMO_MODE:-false}
+      Dayanak__PublicUrl: ${DAYANAK_PUBLIC_URL:-}
       Dayanak__SeedDirectory: ${DAYANAK_SEED_DIRECTORY:-/app/samples}
       Dayanak__Chat__Provider: ${DAYANAK_CHAT_PROVIDER:-Ollama}
       Dayanak__Chat__OllamaModel: ${OLLAMA_CHAT_MODEL:-gemma3:4b}

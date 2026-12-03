@@ -13,6 +13,13 @@ public sealed class DayanakOptions
     /// <summary>Required in the X-Admin-Key header for uploads and deletes. Empty means no check (trusted network only).</summary>
     public string AdminKey { get; set; } = "";
 
+    /// <summary>
+    /// Public address of this server (e.g. https://dayanak.example.com). Set it only when search engines should index it:
+    /// robots.txt then allows crawling and sitemap.xml and llms.txt are served. Empty (a company's internal install):
+    /// robots.txt disallows everything and every response carries X-Robots-Tag: noindex.
+    /// </summary>
+    [Url] public string? PublicUrl { get; set; }
+
     /// <summary>Folder whose files are loaded once when the library is empty (the demo's sample documents).</summary>
     public string SeedDirectory { get; set; } = "";
 

@@ -17,6 +17,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Storage/schema.sql" />
+    <EmbeddedResource Include="Api/llms.txt" LogicalName="Dayanak.Api.llms.txt" />
     <InternalsVisibleTo Include="Dayanak.Tests" />
   </ItemGroup>
 </Project>
